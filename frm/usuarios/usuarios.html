@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#BD362F">
+    <link rel="icon" type="image/png" href="../../img/paciente.png"/>
+    <title>Usuarios</title>
+    <link href="../../css/bootstrap.min.css" rel="stylesheet" >
+    <link href="../../bt_icons/bootstrap-icons.min.css" rel="stylesheet" >
+    <link href="../../css/datatables.min.css" rel="stylesheet">
+    <link href="../../sweetalert2/sweetalert2.min.css" rel="stylesheet">
+    <link href="../../css/toastr.css" rel="stylesheet">
+    <link href="../../css/estilos.css" rel="stylesheet">
+</head>
+<body>
+<div id="principal" class="panel panel-primary panelFormularios">
+    <div class="panel-heading">
+        <h1 id="titulo" class="panel-title text-center">Lista de Usuarios</h1>
+    </div>
+    <div class="panel-body">
+
+        <div id="list" class="table-responsive">
+            <table id="tabla-usuarios"
+                   class="table pretty thead th responsive nowrap table-striped table-hover table-bordered"
+                   cellspacing="0" width="100%">
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Nombre</th>
+                    <th>CI</th>
+                    <th>Telefono</th>
+                    <th>Correo</th>
+                    <th>Accion</th>
+                </tr>
+                </thead>
+            </table>
+            <div class="panel-footer clearfix">
+                <div class="pull-left">
+                    <button data-toggle="tooltip" title="Agregar Registro" class="btn btn-primary" onclick="nuevo()">Nuevo</button>
+                </div>
+                <div class="pull-right">
+                    <button title="Volver al Menú" class="btn btn-default" onclick="salir()">Salir</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+ <!-- MODAL PARA AGREGAR, MODIFICAR Y ELIMINAR -->
+<div id="modal-abm" class="modal fade" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabe" aria-hidden="false">
+    <div class="panel panel-primary panelFormularios">
+        <div class="panel-heading">
+            <h1 id="titulo-modal" class="panel-title text-center">Usuarios</h1>
+        </div>
+        <div class="panel-body">
+            <form class="form-horizontal bg bg-secondary needs-validation" id="formUsuarios" onsubmit="guardarRegistro(event)">
+
+                <div class="form-group">
+                    <label for="nombre" class="col-md-1 control-label">Nombre</label>
+                    <div class="col-md-5">
+                        <input type="text" id="codigo" hidden>
+                        <input type="text" style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control" id="nombre" maxlength="50" required autocomplete="off" placeholder="Nombre completo">
+                    </div>
+
+                    <label for="ci" class="col-md-1 control-label">N° CI</label>
+                    <div class="col-md-5">
+                        <input type="text" style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control" id="ci" min="1" minlength="1" maxlength="10" oninput="formatearMilesOnInput(this)" required autocomplete="off" placeholder="Cédula de Identidad">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="correo" class="col-md-1 control-label">Correo</label>
+                    <div class="col-md-5">
+                        <input type="text" style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control" id="correo" maxlength="100" autocomplete="off" placeholder="Correo electrónico">
+                    </div>
+
+                    <label for="telefono" class="col-md-1 control-label">Telefono</label>
+                    <div class="col-md-5">
+                        <input type="text" style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control" id="telefono" maxlength="20" autocomplete="off" placeholder="Teléfono">
+                    </div>
+                </div>
+          
+                <div class="form-group">
+                    <label for="usuario" class="col-md-1 control-label">Usuario</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="usuario" maxlength="15" required autocomplete="off" placeholder="Nombre de usuario">
+                    </div>
+                    <label for="rol" class="col-md-1 control-label">Rol</label>
+                    <div class="col-md-5">
+                        <select  id="rol" class="form-control" autocomplete="off">
+                            <option value="ADMINISTRADOR">ADMINISTRADOR</option>
+                            <option value="CAJERO">CAJERO</option>
+                            <option value="RECEPCIONISTA">RECEPCIONISTA</option>
+                            <option value="STOCK">STOCK</option>
+                            <option value="MEDICO">MEDICO</option>
+                            <option value="SECRETARIO">SECRETARIO</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="contrasena" class="col-md-1 control-label">Contraseña</label>
+                    <div class="col-md-5">
+                        <input type="password" class="form-control" id="contrasena" minlength="8" autocomplete="off" 
+                            placeholder="Contraseña (mín. 8 caracteres, 2 mayúsculas, 2 minúsculas, 2 números, 2 especiales)"
+                            title="Debe tener al menos 8 caracteres, 2 mayúsculas, 2 minúsculas, 2 números y 2 caracteres especiales">
+                    </div>
+
+                    <label for="repetir" class="col-md-1 control-label">Confirmar</label>
+                    <div class="col-md-5">
+                        <input type="password" class="form-control" id="repetir" autocomplete="off" 
+                            placeholder="Repetir contraseña"
+                            title="Repita la contraseña ingresada">
+                    </div>
+                </div>
+
+                <div class="panel-footer clearfix">
+                    <div class="btn-group btn-lg btn-group-justified">
+                        <div class="btn-group">
+                            <button id="confirmar" type="submit" title="Guarda los cambios" class="btn btn-lg btn-primary">Confirmar</button>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button"  onclick="cerrarModal()" class="btn btn-lg btn-default">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>        
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL PARA CONFIRMAR ELIMINACION -->
+<div class="modal fade" id="eliminarmodal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Mensaje del Sistema</h4>
+            </div>
+            <div class="modal-body">
+                <p>Está seguro de eliminar este Registro?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cmdeliminar" onclick="eliminarRegistro()" data-dismiss="modal" class="btn btn-primary">Eliminar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="seguridad" class="panel panel-primary panelFormularios" hidden>
+    <div class="panel-heading">
+        <h1 id="titulo1" class="panel-title text-center">Importante !!!</h1>
+    </div>
+    <div class="panel-body">
+        <div class="jumbotron">
+            <h1 class="text-center"><strong><em>Usted...</em></strong></h1>
+            <h3 class="text-center"><strong>No está autorizado!, para acceder al Sistema...</strong></h3>
+            <h3 class="text-center"><div id="segundos"></div></h3>
+        </div>
+    </div>
+</div>
+<script language="JavaScript" type="text/javascript" src="../../js/jquery-1.11.3.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/bootstrap.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../sweetalert2/sweetalert2.all.min.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/datatables.min.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/toastr.js"></script>
+<script src="../../js/moment.min.js"></script>
+<script type="text/javascript" src="../../js/funcionesBD.js"></script>
+<script type="text/javascript" src="js/usuarios_funciones.js"></script>
+</body>
+</html>

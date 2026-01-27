@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#BD362F">
+    <title>Movimiento de Productos</title>
+    <link rel="icon" type="image/png" href="../../img/mto_productos_logo.png">
+    <link href="../../bt/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="../../bt_icons/bootstrap-icons.min.css" rel="stylesheet" media="screen">
+    <link href="../../dt/datatables.min.css" rel="stylesheet" media="screen">
+    <link href="../../sweetalert2/sweetalert2.min.css" rel="stylesheet" media="screen">
+    <link href="../../css/validationEngine.jquery.css" rel="stylesheet">
+    <link href="../../css/toastr.css" rel="stylesheet">
+    <link href="../../css/colores.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+<div id="principal" class="container-fluid">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid fondo-azul-claro2">
+            <a class="navbar-brand" href="#"><i class="bi bi-box-seam me-2"></i>MOVIMIENTO DE PRODUCTOS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarScroll">
+                <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+                    <li class="nav-item">
+                        <button class="nav-link text-dark" aria-current="page" id="informe"> <i class="bi bi-list"></i> Informe</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link text-dark" id="anular"><i class="bi  bi-trash3-fill"></i> Anular Movimiento</button>
+                    </li>
+                </ul>
+                <div class="d-flex" >
+                    <button class="btn btn azul-1 texto-1" onclick="salir()" id="salir"><i class="bi bi-box-arrow-left" > </i>Salir</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="panel-body">
+        <!-- Datos de la Movimiento -->
+        <form class="fondo-azul-claro1 text-center" id="formMovimiento">
+            <div class="row justify-content-between">
+                <!-- Div donde van los botones -->
+                <div class="col-md-2">
+                    <button id="anterior" class="col mx-1 btn btn-success" type="button"><i class="bi bi-caret-left-fill"></i></button>
+                    <button id="posterior" class="col mx-1 btn btn-success" type="button"><i class="bi bi-caret-right-fill"></i></button>
+                    <button id="nuevo" class="col mx-1 btn btn-success" type="button"><i class="bi bi-plus-circle-fill"> </i>Nuevo</button>
+                    <button id="guardarMovimiento" class="col mx-1 btn btn-success" type="button"><i class="bi bi-floppy"> </i>Guardar</button>
+                </div>
+                <!-- Div donde van los datos del proveedor -->
+                <div class="col-lg-5 p-3"> 
+                    <div class="row my-1">
+                        <label class="col-sm-2" for="codigo">Codigo</label>
+                        <div class="col-sm-3">
+                            <input id="codTemporal" type="text" class="form-control" hidden>
+                            <input id="codigo" type="text" class="form-control text-center" readonly>
+                        </div>
+                        <label class="col-sm-2" for="ruc">Fecha</label>
+                        <div class="col-sm-5">
+                            <input id="fecha" type="datetime-local" class="form-control text-center" readonly>
+                        </div>
+                    </div>
+                    <div class="row my-1">
+                        <select class="form-select" name="concepto" id="concepto">
+                            <option value="AJUSTE DE STOCK POSITIVO">AJUSTE DE STOCK POSITIVO</option>
+                            <option value="AJUSTE DE STOCK NEGATIVO">AJUSTE DE STOCK NEGATIVO</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Div donde van los datos de la factura -->
+                <div id="contenedor-img" class="col-md-5 p-3">
+                    <textarea class="form-control" name="comentario" id="comentario" rows="3"></textarea>
+                </div>
+            </div>
+        </form>
+            <!-- Datos del Producto -->
+        <form id="formProductos" class="fondo-azul-claro1">
+            <div class="row">
+                <div class="col-md-2 d-flex flex-column align-items-center">
+                    <label for="codigoBarras" class="control-label">Código</label>
+                    <input type="text" class="form-control" id="codigoProducto" hidden>
+                    <input type="text" class="form-control" id="ivaProducto" hidden>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="codigoBarras" maxlength="20" placeholder=" (F1)" autocomplete="off">
+                        <button type="button" class="btn btn-outline-dark" onclick="$('#modal-productos').modal('show');cargarGrillaProductos();" id="btnBuscarProducto" tabindex="-1">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex flex-column align-items-center">
+                    <label for="nombreProducto" class="control-label">Nombre del Producto</label>
+                    <input type="text" class="form-control" id="nombreProducto" readonly tabindex="-1">
+                </div>
+                <div class="col-md-1 d-flex flex-column align-items-center">
+                    <label for="cantidad" class="control-label">Cantidad</label>
+                    <input type="text" class="form-control text-end" onkeypress="return soloNumerosConLongitud(event, 4)" oninput="updateSubtotal()">
+                </div>
+                <div class="col-md-2 d-flex flex-column align-items-center">
+                    <label for="precioUnitario" class="control-label">Precio</label>
+                    <input type="text" step="0.01" class="form-control text-end" id="precioUnitario" oninput="updateSubtotal()" readonly tabindex="-1">
+                </div>
+                <div class="col-md-2 d-flex flex-column align-items-center">
+                    <label for="precioUnitario" class="control-label">Sub Total</label>
+                    <input type="text"  class="form-control text-end" id="subtotal" readonly tabindex="-1">
+                </div>
+                <div class="col-md-1 d-flex flex-column align-items-center">
+                    <button type="button" id="agregar" class="btn btn-success mt-4">Agregar</button>
+                </div>
+
+            </div>
+        </form>
+
+        <!-- Grilla de Productos -->
+        <div class="table-responsive fondo-azul-claro1">
+            <table class="table table-hover text-center" id="tabla">
+                <thead>
+                    <tr>
+                        <th scope="col">codigo</th>
+                        <th scope="col" hidden>iva</th>
+                        <th scope="col">Nombre del Producto</th>
+                        <th scope="col">Cantidad</th>
+                        <th scope="col">Precio Unitario</th>
+                        <th scope="col">Subtotal</th>
+                        <th id="colAcciones" scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="detalleMovimiento">
+                    <!-- Aquí se agregarán los productos -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- La parte de los totales -->
+        <form id="totales" class="form-group fondo-azul-claro1">
+            <div class="col-md-12 row justify-content-between">
+                <div class="col-md-2 text-center">
+                    <label for="totalMovimiento" class="control-label">Exentas</label>
+                    <input type="text" class="form-control text-end" id="exentas" readonly>
+                </div>
+                <div class="col-md-2 text-center">
+                    <label for="totalMovimiento" class="control-label">Iva 5%</label>
+                    <input type="text" class="form-control text-end" id="iva5" readonly>
+                </div>
+                <div class="col-md-2 text-center">
+                    <label for="totalMovimiento" class="control-label">Iva 10%</label>
+                    <input type="text" class="form-control text-end" id="iva10" readonly>
+                </div>
+                <div class="col-md-2 text-center">
+                    <label for="totalMovimiento" class="control-label">Total de Iva</label>
+                    <input type="text" class="form-control text-end" id="totalIva" readonly>
+                </div>
+                <div class="col-md-2 text-center">
+                    <label for="totalMovimiento" class="control-label">Total</label>
+                    <input type="text" class="form-control text-end border border-black border-2" id="totalMovimiento" readonly>
+                </div>
+            </div>
+        </form>
+
+
+
+        <!-- Modal para buscar productos -->
+    <div id="modal-productos" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalCuotasLabel" aria-hidden="false">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content text-white panel-busqueda">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCuotasLabel">Buscar Productos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <table id="productos-grid"
+                        class="table pretty thead th responsive nowrap table-striped table-hover table-bordered"
+                        cellspacing="0" width="100%">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Descripción</th>
+                                <th>Tipo</th>
+                                <th>Precio</th>
+                                <th>Seleccionar</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+        <!-- Modal para ver informe de Movimientos -->
+    <div class="modal fade" id="modalInforme" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalInformeLabel" aria-hidden="false">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalInformeLabel">Informe de Movimientos</h5>
+                    <button type="button" class="btn-close btn-close-black" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="fechaInicio" class="form-label">Fecha inicio</label>
+                            <input type="date" class="form-control text-center" id="fechaInicio">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="fechaFin" class="form-label">Fecha fin</label>
+                            <input type="date" class="form-control text-center" id="fechaFin">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table id="tablaInforme" style="width: 100%;" class="table table-bordered table-hover table-striped text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Codigo</th>
+                                        <th>Fecha</th>
+                                        <th>Concepto</th>
+                                        <th>Comentario</th>
+                                        <th>Total</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaInformeBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<div id="seguridad" class="panel panel-primary panelFormularios" hidden>
+    <div class="panel-heading">
+        <h1 id="titulo1" class="panel-title text-center">Importante !!!</h1>
+    </div>
+    <div class="panel-body">
+        <div class="jumbotron">
+            <h1 class="text-center"><strong><em>Usted...</em></strong></h1>
+            <h3 class="text-center"><strong id="mensaje-seguridad">No está autorizado!, para acceder al Sistema...</strong></h3>
+            <h3 class="text-center"><div id="segundos"></div></h3>
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="../../bt/bootstrap.min.js"></script>
+<script type="text/javascript" src="../../bt/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="../../sweetalert2/sweetalert2.all.min.js"></script>
+<script type="text/javascript" src="../../js/jquery-1.11.3.js"></script>
+<script type="text/javascript" src="../../dt/datatables.min.js"></script>
+<script type="text/javascript" src="../../js/toastr.js"></script>
+<script type="text/javascript" src="../../js/moment.min.js"></script>
+<script type="text/javascript" src="../../js/funcionesBD.js"></script>
+<script type="text/javascript" src="js/funciones_mto_productos.js"></script>
+</body>
+</html>

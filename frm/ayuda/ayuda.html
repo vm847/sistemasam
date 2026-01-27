@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda del Sistema</title>
+    <link rel="stylesheet" href="../../bt/bootstrap.min.css">
+    <link rel="stylesheet" href="estilos_ayuda.css">
+    <link rel="stylesheet" href="../../bt_icons/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="container py-4">
+        <button class="btn btn-secondary mb-3" onclick="window.history.back();">
+            <i class="bi bi-arrow-left"></i> Atrás
+        </button>
+        <h1 class="mb-4 text-primary"><i class="bi bi-question-circle"></i> Centro de Ayuda</h1>
+        <p class="lead">Encuentra respuestas, manuales y soporte para el uso del sistema.</p>
+
+
+        <!-- Preguntas Frecuentes -->
+        <div class="mb-5">
+            <h3><i class="bi bi-info-circle"></i> Preguntas Frecuentes</h3>
+            <div class="accordion" id="faqAccordion">
+                <!-- Categoría: Mantenimientos -->
+                <div class="mb-3">
+                    <h5 class="text-success"><i class="bi bi-gear"></i> Mantenimientos</h5>
+                    <!-- Usuarios -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionUsuarios">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionUsuarios" aria-expanded="false" aria-controls="collapseTransaccionUsuarios">
+                                ¿Cómo registro un nuevo usuario?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionUsuarios" class="accordion-collapse collapse" aria-labelledby="faqTransaccionUsuarios" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para registrar un nuevo usuario, sigue estos pasos detallados:<br><br>
+                                1. Ingresa al módulo de <b>usuarios</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Nuevo"</b> o <b>"Agregar usuario"</b> ubicado en la parte superior o inferior de la lista de usuarios.<br>
+                                3. Se abrirá una ventana donde deberás completar los siguientes campos obligatorios:<br>
+                                <ul>
+                                    <li><b>Nombre:</b> Escribe el nombre completo del usuario.</li>
+                                    <li><b>N° CI:</b> Ingresa el número de cédula de identidad.</li>
+                                    <li><b>Correo:</b> Escribe el correo electrónico del usuario.</li>
+                                    <li><b>Teléfono:</b> Ingresa el número de teléfono de contacto.</li>
+                                    <li><b>Usuario:</b> Define el nombre de usuario que utilizará para ingresar al sistema.</li>
+                                    <li><b>Rol:</b> Selecciona el rol correspondiente (ADMINISTRADOR, CAJERO, RECEPCIONISTA, STOCK, MÉDICO, SECRETARIO).</li>
+                                    <li><b>Contraseña:</b> Debe tener al menos 8 caracteres, incluyendo 2 mayúsculas, 2 minúsculas, 2 números y 2 caracteres especiales.</li>
+                                    <li><b>Confirmar contraseña:</b> Repite la contraseña para confirmar que sea correcta.</li>
+                                </ul>
+                                4. Una vez completados todos los campos, haz clic en <b>"Confirmar"</b> para guardar el nuevo usuario.<br>
+                                5. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios con rol de <b>ADMINISTRADOR</b> pueden agregar, modificar o eliminar usuarios en el sistema.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Proveedores -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionProveedores">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionProveedores" aria-expanded="false" aria-controls="collapseTransaccionProveedores">
+                                ¿Cómo registro un proveedor?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionProveedores" class="accordion-collapse collapse" aria-labelledby="faqTransaccionProveedores" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para registrar un proveedor, sigue estos pasos:<br><br>
+                                1. Ingresa al módulo de <b>proveedores</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Nuevo"</b> para agregar un nuevo proveedor.<br>
+                                3. Completa los siguientes datos en el formulario:<br>
+                                <ul>
+                                    <li><b>Nombre:</b> Escribe el nombre completo del proveedor.</li>
+                                    <li><b>RUC:</b> Ingresa el número de RUC del proveedor.</li>
+                                    <li><b>Correo:</b> Escribe el correo electrónico del proveedor.</li>
+                                    <li><b>Teléfono:</b> Ingresa el número de teléfono de contacto.</li>
+                                    <li><b>Dirección:</b> Escribe la dirección del proveedor.</li>
+                                </ul>
+                                4. Una vez completados todos los campos, haz clic en <b>"Confirmar"</b> para guardar el proveedor.<br>
+                                5. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden agregar, modificar o eliminar proveedores en el sistema.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Productos -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionProductos">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionProductos" aria-expanded="false" aria-controls="collapseTransaccionProductos">
+                                ¿Cómo registro un producto?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionProductos" class="accordion-collapse collapse" aria-labelledby="faqTransaccionProductos" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para registrar un producto, sigue estos pasos:<br><br>
+                                1. Ingresa al módulo de <b>productos</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Nuevo"</b> para agregar un nuevo producto.<br>
+                                3. Completa los siguientes datos en el formulario:<br>
+                                <ul>
+                                    <li><b>Código de Barras:</b> Ingresa el código de barras del producto.</li>
+                                    <li><b>Descripción:</b> Escribe la descripción del producto.</li>
+                                    <li><b>Droga:</b> (Opcional) Especifica la droga si corresponde.</li>
+                                    <li><b>Precio:</b> Ingresa el precio del producto.</li>
+                                    <li><b>Tipo:</b> Selecciona el tipo de producto (INDEFINIDO, MEDICAMENTO, DESCARTABLE, EQUIPO, HONORARIO, LABORATORIO, ESTUDIO, OTROS).</li>
+                                    <li><b>Proveedor:</b> Selecciona el proveedor correspondiente.</li>
+                                    <li><b>Iva:</b> Selecciona el tipo de IVA (10%, 5% o EXENTA).</li>
+                                    <li><b>Estado:</b> Selecciona el estado del producto (ACTIVO o INACTIVO).</li>
+                                    <li><b>Comentario:</b> (Opcional) Agrega un comentario si es necesario.</li>
+                                </ul>
+                                4. Una vez completados todos los campos, haz clic en <b>"Confirmar"</b> para guardar el producto.<br>
+                                5. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden agregar, modificar o eliminar productos en el sistema.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pacientes -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionPacientes">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionPacientes" aria-expanded="false" aria-controls="collapseTransaccionPacientes">
+                                ¿Cómo registro un paciente?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionPacientes" class="accordion-collapse collapse" aria-labelledby="faqTransaccionPacientes" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para registrar un paciente, sigue estos pasos:<br><br>
+                                1. Ingresa al módulo de <b>pacientes</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Nuevo paciente"</b> para agregar un nuevo paciente.<br>
+                                3. Completa los siguientes datos en el formulario:<br>
+                                <ul>
+                                    <li><b>Nombre:</b> Escribe el nombre completo del paciente.</li>
+                                    <li><b>N° CI:</b> Ingresa el número de cédula de identidad.</li>
+                                    <li><b>Fecha de nacimiento:</b> Selecciona la fecha de nacimiento.</li>
+                                    <li><b>Sexo:</b> Selecciona el sexo del paciente.</li>
+                                    <li><b>Teléfono:</b> Ingresa el número de teléfono de contacto.</li>
+                                    <li><b>Correo:</b> (Opcional) Escribe el correo electrónico del paciente.</li>
+                                    <li><b>Dirección:</b> (Opcional) Escribe la dirección del paciente.</li>
+                                    <li><b>Estado:</b> Selecciona el estado del paciente (ACTIVO o INACTIVO).</li>
+                                </ul>
+                                4. Una vez completados todos los campos, haz clic en <b>"Confirmar"</b> para guardar el paciente.<br>
+                                5. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden agregar, modificar o eliminar pacientes en el sistema.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Médicos -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionMedicos">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionMedicos" aria-expanded="false" aria-controls="collapseTransaccionMedicos">
+                                ¿Cómo registro un médico?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionMedicos" class="accordion-collapse collapse" aria-labelledby="faqTransaccionMedicos" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para registrar un médico, sigue estos pasos:<br><br>
+                                1. Ingresa al módulo de <b>médicos</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Nuevo médico"</b> para agregar un nuevo médico.<br>
+                                3. Completa los siguientes datos en el formulario:<br>
+                                <ul>
+                                    <li><b>Nombre:</b> Escribe el nombre completo del médico.</li>
+                                    <li><b>N° CI:</b> Ingresa el número de cédula de identidad.</li>
+                                    <li><b>Matrícula:</b> Ingresa el número de matrícula profesional.</li>
+                                    <li><b>Especialidad:</b> Selecciona la especialidad correspondiente.</li>
+                                    <li><b>Teléfono:</b> Ingresa el número de teléfono de contacto.</li>
+                                    <li><b>Correo:</b> (Opcional) Escribe el correo electrónico del médico.</li>
+                                    <li><b>Dirección:</b> (Opcional) Escribe la dirección del médico.</li>
+                                    <li><b>Estado:</b> Selecciona el estado del médico (ACTIVO o INACTIVO).</li>
+                                </ul>
+                                4. Una vez completados todos los campos, haz clic en <b>"Confirmar"</b> para guardar el médico.<br>
+                                5. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden agregar, modificar o eliminar médicos en el sistema.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Especialidades -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionEspecialidades">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionEspecialidades" aria-expanded="false" aria-controls="collapseTransaccionEspecialidades">
+                                ¿Cómo registro una especialidad?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionEspecialidades" class="accordion-collapse collapse" aria-labelledby="faqTransaccionEspecialidades" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para registrar una especialidad, sigue estos pasos:<br><br>
+                                1. Ingresa al módulo de <b>especialidades</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Nueva especialidad"</b> para agregar una nueva especialidad.<br>
+                                3. Completa los siguientes datos en el formulario:<br>
+                                <ul>
+                                    <li><b>Nombre:</b> Escribe el nombre de la especialidad.</li>
+                                    <li><b>Descripción:</b> (Opcional) Escribe una breve descripción de la especialidad.</li>
+                                    <li><b>Estado:</b> Selecciona el estado de la especialidad (ACTIVO o INACTIVO).</li>
+                                </ul>
+                                4. Una vez completados todos los campos, haz clic en <b>"Confirmar"</b> para guardar la especialidad.<br>
+                                5. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden agregar, modificar o eliminar especialidades en el sistema.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría: Transacciones -->
+                <div class="mb-3">
+                    <h5 class="text-warning"><i class="bi bi-cash-stack"></i> Transacciones</h5>
+                    
+                    <!-- Compras -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionCompras">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionCompras" aria-expanded="false" aria-controls="collapseTransaccionCompras">
+                                ¿Cómo registro una compra?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionCompras" class="accordion-collapse collapse" aria-labelledby="faqTransaccionCompras" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para registrar una compra, sigue estos pasos:<br><br>
+                                1. Ingresa al módulo de <b>Compras</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Nueva compra"</b>.<br>
+                                3. Completa los datos requeridos: proveedor, fecha, productos, cantidades y precios.<br>
+                                4. Verifica los datos y haz clic en <b>"Confirmar"</b> para guardar la compra.<br>
+                                5. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden registrar, modificar o eliminar compras.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ventas -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionVentas">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionVentas" aria-expanded="false" aria-controls="collapseTransaccionVentas">
+                                ¿Cómo registro una venta?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionVentas" class="accordion-collapse collapse" aria-labelledby="faqTransaccionVentas" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para registrar una venta, sigue estos pasos:<br><br>
+                                1. Selecciona al cliente.<br>
+                                2. Ingresa los datos de la factura: RUC y nombre.<br>
+                                3. Haz clic en <b>"Obtener detalle"</b>.<br>
+                                4. Si el paciente tiene deudas, se mostrarán las pendientes. Marca las deudas que deseas incluir.<br>
+                                5. Haz clic en <b>"Confirmar"</b> para guardar la venta.<br>
+                                6. Ingresa el método de pago.<br>
+                                7. Haz clic en <b>"Finalizar"</b> para completar la venta.<br><br>                                
+                                <b>Nota:</b> Solo los usuarios autorizados pueden registrar, modificar o eliminar ventas.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Movimientos de Productos -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionMovimientos">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionMovimientos" aria-expanded="false" aria-controls="collapseTransaccionMovimientos">
+                                ¿Cómo registro un movimiento de productos?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionMovimientos" class="accordion-collapse collapse" aria-labelledby="faqTransaccionMovimientos" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para registrar un movimiento de productos (entrada o salida), sigue estos pasos:<br><br>
+                                1. Ingresa al módulo de <b>Movimientos de Productos</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Nuevo movimiento"</b>.<br>
+                                3. Selecciona el tipo de movimiento (entrada o salida), el producto y la cantidad.<br>
+                                4. Ingresa un motivo o comentario si es necesario.<br>
+                                5. Haz clic en <b>"Confirmar"</b> para guardar el movimiento.<br>
+                                6. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden registrar, modificar o eliminar movimientos de productos.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Habilitación de Caja para Ventas -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTransaccionCaja">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransaccionCaja" aria-expanded="false" aria-controls="collapseTransaccionCaja">
+                                ¿Cómo habilito la caja para ventas?
+                            </button>
+                        </h2>
+                        <div id="collapseTransaccionCaja" class="accordion-collapse collapse" aria-labelledby="faqTransaccionCaja" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para habilitar la caja para ventas, sigue estos pasos:<br><br>
+                                1. Ingresa al módulo de <b>Caja</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Habilitar caja"</b>.<br>
+                                3. Ingresa el monto inicial de apertura.<br>
+                                4. Haz clic en <b>"Confirmar"</b> para habilitar la caja.<br>
+                                5. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden habilitar o cerrar la caja para ventas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría: Agendamientos -->
+                <div class="mb-3">
+                    <h5 class="text-info"><i class="bi bi-calendar-check"></i> Agendamientos</h5>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqAgendamiento1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAgendamiento1" aria-expanded="false" aria-controls="collapseAgendamiento1">
+                                ¿Cómo agendo una cita?
+                            </button>
+                        </h2>
+                        <div id="collapseAgendamiento1" class="accordion-collapse collapse" aria-labelledby="faqAgendamiento1" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para agendar una cita, sigue estos pasos:<br><br>
+                                1. Ingresa al módulo de <b>Agendamientos</b> desde el menú principal.<br>
+                                2. Haz clic en el botón <b>"Nuevo"</b> o <b>"Nuevo Agendamiento"</b>.<br>
+                                3. Completa los siguientes datos en el formulario:<br>
+                                <ul>
+                                    <li><b>Paciente:</b> Selecciona el paciente que asistirá a la cita.</li>
+                                    <li><b>Médico:</b> Selecciona el médico con el que deseas agendar la cita.</li>
+                                    <li><b>Fecha:</b> Elige la fecha en la que se realizará la cita.</li>
+                                    <li><b>Hora:</b> Selecciona la hora disponible para la cita.</li>
+                                    <li><b>Motivo:</b> (Opcional) Ingresa el motivo o comentario de la cita.</li>
+                                </ul>
+                                4. Una vez completados todos los campos obligatorios, haz clic en <b>"Confirmar"</b> para guardar la cita.<br>
+                                5. Si deseas cancelar la operación, haz clic en <b>"Cancelar"</b>.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden agendar, modificar o eliminar citas en el sistema.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Puedes agregar más preguntas sobre agendamientos aquí -->
+                </div>
+                <!-- Categoría: Fichas -->
+                <div class="mb-3">
+                    <h5 class="text-secondary"><i class="bi bi-file-earmark-text"></i> Fichas</h5>
+                    
+                    <!-- ¿Cómo cargo una consulta? -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqFichaConsulta">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFichaConsulta" aria-expanded="false" aria-controls="collapseFichaConsulta">
+                                ¿Cómo cargo una consulta?
+                            </button>
+                        </h2>
+                        <div id="collapseFichaConsulta" class="accordion-collapse collapse" aria-labelledby="faqFichaConsulta" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para cargar una consulta, realiza lo siguiente:<br><br>
+                                1. Ingresa al módulo de <b>Fichas</b> desde el menú principal.<br>
+                                2. Selecciona al paciente.<br>
+                                3. Selecciona al médico.<br>
+                                4. Selecciona la especialidad.<br>
+                                5. Guarda la consulta.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden cargar, modificar o eliminar consultas en el sistema.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ¿Cómo cargo servicios? -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqFichaServicios">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFichaServicios" aria-expanded="false" aria-controls="collapseFichaServicios">
+                                ¿Cómo cargo servicios?
+                            </button>
+                        </h2>
+                        <div id="collapseFichaServicios" class="accordion-collapse collapse" aria-labelledby="faqFichaServicios" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para cargar servicios en una ficha, sigue estos pasos:<br><br>
+                                1. Entra al módulo de <b>Fichas</b>.<br>
+                                2. Selecciona al paciente correspondiente.<br>
+                                3. Haz clic en la pestaña <b>Procedimientos</b>.<br>
+                                4. Busca el servicio que deseas agregar.<br>
+                                5. Ingresa la cantidad requerida.<br>
+                                6. Haz clic en <b>Guardar</b> para registrar el servicio.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden agregar o modificar servicios en las fichas.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ¿Cómo imprimo recetarios? -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqFichaRecetario">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFichaRecetario" aria-expanded="false" aria-controls="collapseFichaRecetario">
+                                ¿Cómo imprimo recetarios?
+                            </button>
+                        </h2>
+                        <div id="collapseFichaRecetario" class="accordion-collapse collapse" aria-labelledby="faqFichaRecetario" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Para imprimir un recetario, realiza lo siguiente:<br><br>
+                                1. Ingresa al <b>módulo de Fichas</b> desde el menú principal.<br>
+                                2. Selecciona la ficha del paciente correspondiente.<br>
+                                3. Haz clic en la pestaña <b>Recetas</b>.<br>
+                                4. Ingresa la receta que deseas registrar.<br>
+                                5. Haz clic en <b>Guardar</b> para almacenar la receta.<br>
+                                6. Selecciona la receta guardada en la lista.<br>
+                                7. Haz clic en el botón <b>Imprimir</b> para generar el recetario.<br><br>
+                                <b>Nota:</b> Solo los usuarios autorizados pueden imprimir recetarios desde el sistema.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría: Fichas e Informes -->
+                <div class="mb-3">
+                    <h5 class="text-secondary"><i class="bi bi-file-earmark-text"></i> Fichas e Informes</h5>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqFicha1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFicha1" aria-expanded="false" aria-controls="collapseFicha1">
+                                ¿Cómo genero un informe?
+                            </button>
+                        </h2>
+                        <div id="collapseFicha1" class="accordion-collapse collapse" aria-labelledby="faqFicha1" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Dirígete al módulo de informes, selecciona el tipo de informe y el rango de fechas, luego haz clic en "Generar".
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqFicha2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFicha2" aria-expanded="false" aria-controls="collapseFicha2">
+                                ¿Cómo consulto la ficha de un paciente?
+                            </button>
+                        </h2>
+                        <div id="collapseFicha2" class="accordion-collapse collapse" aria-labelledby="faqFicha2" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                En el módulo de fichas, selecciona al paciente y ahí se mostrará su historial.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Puedes agregar más preguntas sobre fichas e informes aquí -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Manual de Usuario -->
+        <div class="mb-5">
+            <h3><i class="bi bi-book"></i> Manual de Usuario</h3>
+            <p>Puedes descargar el manual completo del sistema aquí:</p>
+            <a href="Manual_Completo_Sam.pdf" class="btn btn-outline-primary" download><i class="bi bi-file-earmark-pdf"></i> Descargar Manual</a>
+            <p class="mt-2 text-muted">Si no tienes el manual, solicita una copia al administrador.</p>
+        </div>
+
+        <!-- Contacto de Soporte -->
+        <div class="mb-5">
+            <h3><i class="bi bi-envelope"></i> Contacto de Soporte</h3>
+            <ul class="list-group">
+                <li class="list-group-item"><i class="bi bi-envelope-at"></i> Email: <a href="mailto:soporte@sistemasam.com">soporte@tusistema.com</a></li>
+                <li class="list-group-item"><i class="bi bi-telephone"></i> Teléfono: +595 934 65678</li>
+                <li class="list-group-item"><i class="bi bi-whatsapp"></i> WhatsApp: <a href="https://wa.me/+595973663659" target="_blank">+56 9 1234 5678</a></li>
+            </ul>
+        </div>
+
+        <footer class="text-center text-muted py-3">
+            &copy; 2024 SAM. Todos los derechos reservados.
+        </footer>
+    </div>
+
+    <script src="../../bt/bootstrap.bundle.min.js"></script>
+    <script src="funciones_ayuda.js"></script>
+</body>
+</html>

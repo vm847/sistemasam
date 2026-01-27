@@ -1,0 +1,7 @@
+USUARIOS ----------------------  CONTRASEÑA
+admin				6741475..VIctor
+secretario			6741475..VIctor
+stock  				6741475..VIctor
+medico				6741475..VIctor
+cajero				6741475..VIctor
+recepcionista			6741475..VIctor

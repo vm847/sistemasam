@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title id="titulo"> Sistema SAM | Menu</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#BD362F">
+    <link rel="icon" type="image/png" href="img/logo1.png"/>
+    <link rel="shortcut icon" type="image/png" href="img/logo1.png"/> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link rel="stylesheet" type="text/css" href="bt_icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" type="text/css" href="css/css/all.min.css">
+    <link href="css/estilos.css" rel="stylesheet">
+    <link href="css/toastr.css" rel="stylesheet">
+</head>
+<body>
+    <div id="principal">
+        <nav class="navbar navbar-default">
+            <div class="container-fluid">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                            data-target="#bs-example-navbar-collapse-1">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" href="#">SAM</a>
+                </div>
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                    <ul id="menuPrincipal" class="nav navbar-nav">
+                        <li id="agendamientos"><a href="frm/agendamientos/agendamientos.html"> <span class="bi bi-calendar2-week-fill"></span> Agendamientos</a></li>
+                        <li id="fichasUsuario"><a href="frm/fichasUsuario/fichas.html"> <span class="bi bi-person-fill"></span> Fichas</a></li>
+                        <li id="fichasMedico"><a href="frm/fichasMedico/fichas_medico.html"> <span class="bi bi-person-fill"></span> Fichas</a></li>
+                        <li id="mantenimientos" class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+                                <span class="glyphicon glyphicon-tasks"></span> <span>Mantenimiento</span> <span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li id="usuarios"><a href="frm/usuarios/usuarios.html"> <span class="bi bi-person-fill-lock"></span> Usuarios</a></li>
+                                <li id="usuariosDiv" class="divider"></li>
+                                <li id="pacientes"><a href="frm/pacientes/pacientes.html"> <span class="glyphicon glyphicon-user"></span> Pacientes</a></li>
+                                <li id="pacientesDiv" class="divider"></li>
+                                <li id="medicos"><a href="frm/medicos/medicos.html"> <span class="bi bi-heart-pulse-fill"></span> Médicos</a></li>
+                                <li id="medicosDiv" class="divider"></li>
+                                <li id="especialidades"><a href="frm/especialidades/especialidades.html"><span class="bi bi-person-vcard-fill"></span> Especialidades</a></li>
+                                <li id="especialidadesDiv" class="divider"></li>
+                                <li id="proveedores"><a href="frm/proveedores/proveedores.html"> <span class="glyphicon glyphicon-briefcase"></span> Proveedores</a></li>
+                                <li id="proveedoresDiv" class="divider"></li>
+                                <li id="productos"><a href="frm/productos/productos.html"> <span class="glyphicon glyphicon-tag"></span> Productos</a></li>
+                            </ul>
+                        </li>
+                        <li id="operaciones"  class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+                                <span class="glyphicon glyphicon-cog"></span> <span>Operaciones</span> <span
+                                    class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li id="compras"><a href="frm/compras/compras.html"> <span class="glyphicon glyphicon-shopping-cart"></span> Compras</a></li>
+                                <li id="comprasDiv" class="divider"></li>
+                                <li id="ventas"><a href="frm/ventas/ventas.html"> <span class="glyphicon glyphicon-credit-card"></span> Ventas</a></li>
+                                <li id="ventasDiv" class="divider"></li>
+                                <li id="mtoProductos"><a href="frm/movimientoProductos/mto_productos.html"> <span class="bi bi-box-seam"></span> Movimiento de Productos</a></li>
+                                <li id="mtoProductosDiv" class="divider"></li>
+                                <li id="habilitacionCaja"><a href="frm/habilitacionesCaja/habilitaciones_caja.html"> <span class="bi bi-shield-check"></span> Habilitar Caja para Ventas</a></li>
+                            </ul>
+                        </li>
+                        <li id="informes"  class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+                                <span class="bi bi-bar-chart-fill"></span> <span>Informes</span> <span
+                                    class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li id="informe_ventas">
+                                    <a href="frm/informes/informe_ventas.html">
+                                        <!-- Icono de ventas: Carrito de compras -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-cart-fill" viewBox="0 0 16 16" style="vertical-align:middle;">
+                                            <path d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 14H4a.5.5 0 0 1-.491-.408L1.01 2H.5a.5.5 0 0 1-.5-.5zm3.14 4l1.25 6.5h7.22l1.25-6.5H3.14z"/>
+                                        </svg>
+                                        Informe de Ventas
+                                    </a>
+                                </li>
+                                <li id="informe_ventasDiv" class="divider"></li>
+                                <li id="informe_deudas">
+                                    <a href="frm/informes/informe_deudas.html">
+                                        <!-- Icono de deudas: Billete/dinero -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-cash-stack" viewBox="0 0 16 16" style="vertical-align:middle;">
+                                            <path d="M2 10a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2zm1-1a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H3zm2 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5z"/>
+                                            <path d="M1 5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5zm1-1a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H2zm2 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z"/>
+                                        </svg>
+                                        Informe de Deudas
+                                    </a>
+                                </li>
+                                <li id="informe_deudasDiv" class="divider"></li>
+                                <li id="informe_compras">
+                                    <a href="frm/informes/informe_compras.html">
+                                        <!-- Icono de compras: Bolsa de compras -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-bag-fill" viewBox="0 0 16 16" style="vertical-align:middle;">
+                                            <path d="M8 1a2 2 0 0 0-2 2v1H3.5A1.5 1.5 0 0 0 2 5.5v8A1.5 1.5 0 0 0 3.5 15h9A1.5 1.5 0 0 0 14 13.5v-8A1.5 1.5 0 0 0 12.5 4H10V3a2 2 0 0 0-2-2zm3 4v1a3 3 0 0 1-6 0V5h6z"/>
+                                        </svg>
+                                        Informe de Compras
+                                    </a>
+                                </li>
+                                <li id="informe_comprasDiv" class="divider"></li>
+                                <li id="informe_mto_productos">
+                                    <a href="frm/informes/informe_mto_productos.html">
+                                        <!-- Icono de movimiento de productos: Caja -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-box-seam" viewBox="0 0 16 16" style="vertical-align:middle;">
+                                            <path d="M8.21.5a1 1 0 0 0-.42 0l-6 1.5A1 1 0 0 0 1 3v10a1 1 0 0 0 .79.98l6 1.5a1 1 0 0 0 .42 0l6-1.5A1 1 0 0 0 15 13V3a1 1 0 0 0-.79-.98l-6-1.5zM2.5 3.5l5.5 1.375L13.5 3.5 8 2.125 2.5 3.5zm11 1.06v7.88l-5.5 1.375V5.935l5.5-1.375zm-12 0l5.5 1.375v7.88L1.5 12.44V4.56z"/>
+                                        </svg>
+                                        Informe de Mto. Productos
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li id="ayuda">
+                            <a href="frm/ayuda/ayuda.html">
+                                <span class="bi bi-question-circle-fill"></span> Ayuda
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav navbar-nav navbar-right">
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+                                <span class="glyphicon glyphicon-cog"></span> Sistema SAM<span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="#"><span class="glyphicon glyphicon-user"></span><span id="usuario_logeado"></span></a></li>
+                                <li class="divider"></li>
+                                <li>
+                                    <a class="nav-link" id="editar_usuario"><span class="bi bi-pencil-square"></span> Editar Usuario</a>
+                                </li>
+                                <li class="divider"></li>
+                                <li onclick="cerrarSesion();"><a> <span
+                                        class="glyphicon glyphicon-off"></span> Cerrar Sesión</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div><!-- /.navbar-collapse -->
+            </div><!-- /.container-fluid -->
+        </nav>
+    </div>
+    <div id="seguridad" class="panel panel-primary panelFormularios" hidden>
+        <div class="panel-heading">
+            <h1 id="titulo" class="panel-title text-center">Importante !!!</h1>
+        </div>
+        <div class="panel-body">
+            <div class="jumbotron">
+                <h1 class="text-center"><strong><em>Usted...</em></strong></h1>
+                <h3 class="text-center"><strong>No está autorizado!, para acceder al Sistema...</strong></h3>
+                <h3 class="text-center"><div id="segundos"></div></h3>
+            </div>
+        </div>
+    </div>
+    <!-- modal para modificar usuario -->
+    <div class="modal fade" id="modalEditarUsuario" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" >
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">Modificar Datos</h4>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <label for="username">Nombre de Usuario:</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="bi bi-person"></i></span>
+                                <input type="text" class="form-control" id="usuarioEditar" name="username" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="current-password">Contraseña Actual:</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="contActual" name="current-password" autocomplete="new-password"  autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">Nueva Contraseña:</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="contNueva" name="new-password"  autocomplete="new-password"  autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="repeat-password">Repetir Nueva Contraseña:</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="contNuevaRepetir" name="repeat-password" autocomplete="new-password"  autocomplete="off">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="guardarUsuario()">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-1.11.3.js" type="text/javascript"></script>
+    <script src="js/bootstrap.js" type="text/javascript"></script>
+    <script src="js/toastr.js" type="text/javascript" ></script>
+    <script src="js/funcionesBD.js" type="text/javascript"></script>
+    <script src="js/funciones.js" type="text/javascript"></script>
+    <script>
+        document.getElementById('usuario_logeado').textContent = '  ' + sessionStorage.usuarionombre;
+    </script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+/* Hoja A4 horizontal en pantalla y en impresión */
+#principal {
+    background: white;
+    width: 297mm;
+    height: 210mm;
+    min-height: 210mm;
+    min-width: 297mm;
+    max-width: 297mm;
+    max-height: 210mm;
+    margin: 20px auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    padding: 5mm 20mm 5mm 20mm;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+.encabezado {
+    width: 100%;
+    height: 15%;
+    background: #e3e6f3; /* Color de fondo suave, puedes cambiarlo */
+    border-radius: 8px;
+    border: 1.5px solid #bfc9e0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    margin-top: 0; /* Asegura que no haya margen superior */
+    position: relative;
+    top: 0; /* Coloca el encabezado lo más arriba posible dentro de principal */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    box-sizing: border-box;
+    padding: 0;
+}
+.encabezado .col-12 {
+    width: 100%;
+    padding: 0;
+}
+.encabezado h2 {
+    margin-bottom: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.encabezado p {
+    margin-bottom: 2px;
+    font-size: 1.1em;
+}
+.subtitulo-arque {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.encabezado-tabla{
+    width:100%; 
+    background:#f8f9fa; 
+    border-radius:8px; 
+    border:1.5px solid #bfc9e0; 
+    box-shadow:0 1px 4px rgba(0,0,0,0.05); 
+    padding:16px 0; 
+    margin-bottom:24px;
+}
+/* Asegura que todos los estilos se mantengan al imprimir */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 25mm 20mm 25mm 20mm;
+    }
+    html, body {
+        width: auto !important;
+        height: auto !important;
+        /* Se eliminan los margin:0 y padding:0 para permitir los márgenes de @page */
+        background: none !important;
+        box-sizing: border-box;
+    }
+    #principal {
+        box-shadow: none !important;
+        /* Se eliminan los margin:0 y padding:0 para que los márgenes de impresión funcionen */
+        border-radius: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
+        box-sizing: border-box;
+        overflow: visible !important;
+        background: white !important;
+    }
+    .encabezado {
+        background: #e3e6f3 !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07) !important;
+        border: 1.5px solid #bfc9e0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 8px !important;
+        position: relative !important;
+        top: 0 !important;
+        margin-bottom: 24px !important;
+        margin-top: 0 !important;
+        box-sizing: border-box !important;
+        padding: 0 !important;
+    }
+    .encabezado .col-12 {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+    .encabezado h2 {
+        margin-bottom: 8px !important;
+        font-weight: bold !important;
+        letter-spacing: 1px !important;
+    }
+    .encabezado p {
+        margin-bottom: 2px !important;
+        font-size: 1.1em !important;
+    }
+    .encabezado-tabla {
+        background: #f8f9fa !important;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.05) !important;
+        border: 1.5px solid #bfc9e0 !important;
+        color: #000 !important;
+        border-radius: 8px !important;
+        padding: 16px 0 !important;
+        margin-bottom: 24px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .encabezado-tabla p,
+    .encabezado-tabla strong,
+    .encabezado-tabla span {
+        color: #000 !important;
+        background: none !important;
+        border-color: #000 !important;
+    }
+    /* Forzar impresión de colores de fondo y bordes */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .resumen-arqueo {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    /* Permitir que todo el contenido se imprima, incluso si ocupa varias páginas */
+    .fila, .fila-tabla {
+        page-break-inside: avoid;
+    }
+}
+
+.encabezado-tabla-personalizada {
+    background: #f8f9fa;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border: 1.5px solid #bfc9e0;
+    color: #000;
+    padding: 5px 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.cod-arqueo {
+    width: 10mm;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fecha-arqueo {
+    width: 30mm;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.paciente-arqueo {
+    width: 55mm;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.factura-arqueo {
+    width: 28mm;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.concepto-arqueo {
+    width: 38mm;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.pago-arqueo {
+    width: 30mm;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.total-arqueo {
+    width: 20mm;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.medico-arqueo {
+    width: 46mm;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fila-encabezado-tabla {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 0 0;
+    overflow-x: hidden;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.fila {
+    background: #f8f9fa;
+    border: 1.5px solid #bfc9e0;
+    color: #000;
+    padding: 0px 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.fila-tabla {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    overflow-x: hidden;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+}
+.fila-cod-arqueo {
+    padding: 0px 2px 0px 2px;
+    font-size: 12px;
+    width: 10mm;
+    border: 1px 0px 1px 0px solid #bfc9e0;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fila-fecha-arqueo {
+    padding: 0px 2px 0px 2px;
+    font-size: 12px;
+    width: 30mm;
+    border: 1px 0px 1px 0px solid #bfc9e0;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fila-paciente-arqueo {
+    padding: 0px 2px 0px 2px;
+    font-size: 12px;
+    width: 55mm;
+    border: 1px 0px 1px 0px solid #bfc9e0;
+    text-align: start;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fila-factura-arqueo {
+    padding: 0px 2px 0px 2px;
+    font-size: 12px;
+    width: 28mm;
+    border: 1px 0px 1px 0px solid #bfc9e0;
+    text-align: center;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fila-concepto-arqueo {
+    padding: 0px 2px 0px 2px;
+    font-size: 12px;
+    width: 38mm;
+    border: 1px 0px 1px 0px solid #bfc9e0;
+    text-align: start;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fila-pago-arqueo {
+    padding: 0px 2px 0px 2px;
+    font-size: 12px;
+    width: 30mm;
+    border: 1px 0px 1px 0px solid #bfc9e0;
+    text-align: start;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fila-total-arqueo {
+    padding: 0px 2px 0px 2px;
+    font-size: 12px;
+    width: 20mm;
+    border: 1px 0px 1px 0px solid #bfc9e0;
+    text-align: end;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fila-medico-arqueo {
+    padding: 0px 2px 0px 2px;
+    font-size: 12px;
+    width: 46mm;
+    border: 1px 0px 1px 0px solid #bfc9e0;
+    text-align: start;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+.resumen-arqueo {
+    margin-top: 32px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: #f8f9fa;
+    border: 1.5px solid #bfc9e0;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.resumen-arqueo h3 {
+    font-weight: bold;
+    margin-bottom: 16px;
+    color: #2c3e50;
+}
+.resumen-arqueo > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+.resumen-arqueo > div > div {
+    flex: 1 1 200px;
+}
+.resumen-arqueo ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+#ingresoNeto {
+    font-size: 1.3em;
+    color: #27ae60;
+    font-weight: bold;
+}
+#saldoEfectivo {
+    font-size: 1.3em;
+    color: #2980b9;
+    font-weight: bold;
+}
+#ingresoPorTipo span[style*="font-weight: bold;"] {
+    font-weight: bold;
+}
+/* Estilos para info-impresion-arqueo en una sola fila */
+.info-impresion-arqueo {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    padding: 18px 24px;
+    background: #eaf1fb;
+    border: 1.5px solid #bfc9e0;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    color: #2c3e50;
+    font-size: 1.08em;
+    display: flex;
+    flex-direction: row; /* Asegura que los ítems estén en una sola fila */
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap; /* Evita que los ítems se vayan a otra línea */
+}
+.info-impresion-arqueo strong {
+    color: #1a237e; font-weight: bold;
+}
+.info-impresion-arqueo .info-item {
+    display: flex; align-items: center; gap: 10px;
+}
+@media print {
+    .info-impresion-arqueo {
+        background: #eaf1fb !important; 
+        border: 1.5px solid #bfc9e0 !important; 
+        color: #2c3e50 !important; 
+        -webkit-print-color-adjust: exact !important; 
+        print-color-adjust: exact !important; 
+        box-shadow: none !important; 
+        flex-direction: row !important; 
+        gap: 24px !important; 
+        align-items: center !important; 
+        justify-content: center !important;
+    }
+    .info-impresion-arqueo strong {
+        color: #1a237e !important;
+    }
+}

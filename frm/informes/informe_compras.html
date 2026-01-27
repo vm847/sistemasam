@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#BD362F">
+    <title>Informe Compras</title>
+    <link rel="icon" type="image/png" href="../../img/informe_ventas.png">
+    <link href="../../bt/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="../../bt_icons/bootstrap-icons.min.css" rel="stylesheet" media="screen">
+    <link href="../../sweetalert2/sweetalert2.min.css" rel="stylesheet" media="screen">
+    <link href="../../dt/datatables.min.css" rel="stylesheet" media="screen">
+    <link href="../../css/validationEngine.jquery.css" rel="stylesheet">
+    <link href="../../css/toastr.css" rel="stylesheet">
+    <link href="css/estilos_informe.css" rel="stylesheet">
+    <link href="../../css/colores.css" rel="stylesheet">
+</head>
+<body>
+<div id="principal" class="container-fluid">
+    <nav class="navbar navbar-expand-lg navegador">
+        <div class="container-fluid fondo-azul-claro2">
+            <a class="navbar-brand mx-3" href="#">  INFORME DE COMPRAS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarScroll">
+                <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll justify-content-center" style="--bs-scroll-height: 100px;">
+                    <li class="nav-item" style="max-width: 15rem;" hidden>
+                        <a class="nav-link active border-bottom border-success border-5 fw-bold" id="pestana-consultas" aria-current="page" href="#"></a>
+                    </li>
+                </ul>
+                <div class="d-flex" >
+                    <button class="btn btn azul-1 texto-1" onclick="salir()" id="salir"><i class="bi bi-box-arrow-left" > </i>Salir</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- formulario filtro -->
+    <div class="panel-body">
+        <div class="panel-heading fondo-azul-claro1">
+            <form id="form-filtros-informe" class="row my-2 align-items-end text-center">
+                <div class="col-md-2">
+                    <label for="fechaDesde" class="form-label">Desde</label>
+                    <input id="fechaDesde" type="date" class="form-control text-center">
+                </div>
+                <div class="col-md-2">
+                    <label for="fechaHasta" class="form-label">Hasta</label>
+                    <input id="fechaHasta" type="date" class="form-control text-center">
+                </div>
+                <div class="col-md-2">
+                    <label for="codProveedor" class="form-label">Código Proveedor</label>
+                    <div class="input-group">
+                        <input id="codProveedor" type="text" class="form-control text-center" placeholder="Código">
+                        <button type="button" id="btnBuscarProveedor" class="btn btn-outline-primary" title="Buscar Paciente">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label for="proveedor" class="form-label">Nombre Proveedor</label>
+                    <input id="proveedor" type="text" class="form-control" placeholder="Nombre del Proveedor" readonly>
+                </div>
+                <div class="col-md-2 mt-2">
+                    <label for="condicion" class="form-label">Condicion</label>
+                    <select id="condicion" class="form-control text-center">
+                        <option value="TODOS">TODOS</option>
+                        <option value="CONTADO">CONTADO</option>
+                        <option value="CREDITO">CREDITO</option>
+                    </select>
+                </div>
+                <div class="col-md-2 mt-2">
+                    <label for="estado" class="form-label">Estado</label>
+                    <select id="estado" class="form-control text-center">
+                        <option value="TODOS">TODOS</option>
+                        <option value="ACTIVO">ACTIVO</option>
+                        <option value="INACTIVO">INACTIVO</option>
+                    </select>
+                </div>
+                <div class="col-md-12 mt-3 text-end">
+                    <button type="button" id="btnFiltrar" class="btn btn-primary">
+                        <i class="bi bi-search"></i> Filtrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="panel-body fondo-azul-claro1">
+
+        <div id="list" class="table-responsive">
+            <table id="tabla-informe"
+                   class="table pretty thead th responsive nowrap table-striped table-hover table-bordered"
+                   cellspacing="0" width="100%">
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Fecha</th>
+                    <th>Proveedor</th>
+                    <th>Factura</th>
+                    <th>condicion</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Ver</th>
+                </tr>
+                </thead>
+            </table>
+            <div class="panel-footer clearfix">
+                <div class="pull-right">
+                    <button id="btnSalir" title="Volver al Menú" class="btn btn-secondary">Salir</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div>
+</div>
+
+<!-- Modal para buscar proveedores -->
+<div id="modal-proveedores" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalCuotasLabel" aria-hidden="false">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content text-white panel-busqueda">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalCuotasLabel">Buscar Proveedores</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <table id="proveedores-grid"
+                    class="table pretty thead th responsive nowrap table-striped table-hover table-bordered"
+                    cellspacing="0" width="100%">
+                    <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>RUC</th>
+                        <th>Seleccionar</th>
+                    </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal para buscar productos -->
+<div id="modal-productos" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalCuotasLabel" aria-hidden="false">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content fondo-azul-claro1">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalCuotasLabel">Buscar Productos</h5>
+                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <table id="productos-grid"
+                    class="table pretty thead th responsive nowrap table-striped table-hover table-bordered"
+                    cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Descripción</th>
+                            <th>Tipo</th>
+                            <th>Precio</th>
+                            <th>Seleccionar</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="seguridad" class="panel panel-primary panelFormularios" hidden>
+    <div class="panel-heading">
+        <h1 id="titulo1" class="panel-title text-center">Importante !!!</h1>
+    </div>
+    <div class="panel-body">
+        <div class="jumbotron">
+            <h1 class="text-center"><strong><em>Usted...</em></strong></h1>
+            <h3 class="text-center"><strong id="mensaje-seguria">No está autorizado!, para acceder al Sistema...</strong></h3>
+            <h3 class="text-center"><div id="segundos"></div></h3>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="../../bt/bootstrap.min.js"></script>
+<script type="text/javascript" src="../../bt/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="../../sweetalert2/sweetalert2.all.min.js"></script>
+<script type="text/javascript" src="../../js/jquery-1.11.3.js"></script>
+<script type="text/javascript" src="../../dt/datatables.min.js"></script>
+<script type="text/javascript" src="../../js/toastr.js"></script>
+<script type="text/javascript" src="../../js/funcionesBD.js"></script>
+<script type="text/javascript" src="js/funciones_informe_compras.js"></script>
+</body>
+</html>

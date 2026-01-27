@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#BD362F">
+    <title>Arqueo de caja</title>
+    <link href="../../bt/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="../../bt_icons/bootstrap-icons.min.css" rel="stylesheet" media="screen">
+    <link href="../../sweetalert2/sweetalert2.min.css" rel="stylesheet" media="screen">
+    <link href="../../dt/datatables.min.css" rel="stylesheet" media="screen">
+    <link href="../../css/validationEngine.jquery.css" rel="stylesheet">
+    <link href="../../css/toastr.css" rel="stylesheet">
+    <link href="css/estilos_arque_caja.css" rel="stylesheet">
+    <link href="../../css/colores.css" rel="stylesheet">
+</head>
+<body>
+<div id="principal" class="container-fluid">
+    <div class="encabezado">
+        <h2 class="titulo-arqueo">ARQUEO DE CAJA</h2>
+        <div class="subtitulo-arque"">
+            <p class="apertura">Apertura: <span id="apertura"></span></p>
+            <p class="cierre">Cierre: <span id="cierre"></span></p>
+            <p class="caja">Caja N°: <span id="caja"></span></p>
+            <p class="usuario">Usuario: <span id="usuario"></span></p>
+        </div>
+    </div>
+    <div class="encabezado-tabla-personalizada">
+        <div class="fila-encabezado-tabla">
+            <p class="cod-arqueo"><strong>Cod</strong> <span id="codigoArqueo"></span></p>
+            <p class="fecha-arqueo"><strong>Fecha</strong> <span id="fechaDetalle"></span></p>
+            <p class="paciente-arqueo"><strong>Paciente</strong> <span id="pacienteDetalle"></span></p>
+            <p class="factura-arqueo"><strong>Factura</strong> <span id="facturaDetalle"></span></p>
+            <p class="concepto-arqueo"><strong>Concepto</strong> <span id="conceptoDetalle"></span></p>
+            <p class="pago-arqueo"><strong>Pago</strong> <span id="pagoDetalle"></span></p>
+            <p class="total-arqueo"><strong>Total</strong> <span id="totalDetalle"></span></p>
+            <p class="medico-arqueo"><strong>Médico</strong> <span id="medicoDetalle"></span></p>
+        </div>
+    </div>
+    
+</div>
+
+
+<div id="seguridad" class="panel panel-primary panelFormularios" hidden>
+    <div class="panel-heading">
+        <h1 id="titulo1" class="panel-title text-center">Importante !!!</h1>
+    </div>
+    <div class="panel-body">
+        <div class="jumbotron">
+            <h1 class="text-center"><strong><em>Usted...</em></strong></h1>
+            <h3 class="text-center"><strong id="mensaje-seguria">No está autorizado!, para acceder al Sistema...</strong></h3>
+            <h3 class="text-center"><div id="segundos"></div></h3>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="../../bt/bootstrap.min.js"></script>
+<script type="text/javascript" src="../../bt/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="../../sweetalert2/sweetalert2.all.min.js"></script>
+<script type="text/javascript" src="../../js/jquery-1.11.3.js"></script>
+<script type="text/javascript" src="../../dt/datatables.min.js"></script>
+<script type="text/javascript" src="../../js/toastr.js"></script>
+<script type="text/javascript" src="../../js/funcionesBD.js"></script>
+<script type="text/javascript" src="js/funciones_arqueo_caja.js"></script>
+</body>
+</html>

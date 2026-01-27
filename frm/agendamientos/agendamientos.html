@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#BD362F">
+    <title>Agendamientos</title>
+    <link rel="icon" type="image/png" href="../../img/agendamietos_icono.png">
+    <link href="../../bt/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="../../bt_icons/bootstrap-icons.min.css" rel="stylesheet" media="screen">
+    <link href="../../dt/datatables.min.css" rel="stylesheet">
+    <link href="../../sweetalert2/sweetalert2.min.css" rel="stylesheet">
+    <link href="../../css/toastr.css" rel="stylesheet">
+    <link href="css/estilos_agendamiento.css" rel="stylesheet">
+    <link href="../../css/colores.css" rel="stylesheet">
+</head>
+<body class="">
+    <div id="principal" class="">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid fondo-azul-claro2">
+                <a class="navbar-brand fs-4" href="#">AGENDAMIENTOS</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarScroll">
+                    <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" >
+                        <li class="nav-item" hidden>
+                            <button class="nav-link" id="anular"><i class="bi  bi-trash3-fill"></i> Anular Compra</button>
+                        </li>
+                    </ul>
+                    <div class="d-flex" >
+                        <button class="btn btn azul-1 texto-1" onclick="salir()" id="salir"><i class="bi bi-box-arrow-left" > </i>Salir</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Modal simplificado para ABM de Agendamientos, diseño más sencillo y responsivo -->
+        <div class="modal fade" id="modal-abm" tabindex="-1" aria-labelledby="modalAbmLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+            <input type="hidden" id="codigo" name="codigo">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header fondo-2 py-2">
+                        <h6 class="modal-title texto-1" id="modalAbmLabel">Gestión de Agendamientos</h6>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body py-2">
+                        <form id="formAgendamientos" autocomplete="off">
+                            <div class="row g-2">
+                                <div class="col-12 col-sm-6 col-md-3">
+                                    <label for="fecha" class="form-label mb-1">Fecha</label>
+                                    <input type="date" class="form-control form-control-sm" id="fecha" required>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-3">
+                                    <label for="hora" class="form-label mb-1">Hora</label>
+                                    <input type="time" class="form-control form-control-sm" id="hora" required>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-3">
+                                    <label for="horaLlegada" class="form-label mb-1">Hora Llegada</label>
+                                    <input type="time" class="form-control form-control-sm" id="horaLlegada">
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-3">
+                                    <label for="motivo" class="form-label mb-1">Motivo</label>
+                                    <select id="motivo" class="form-select form-select-sm">
+                                        <option value="CONSULTA">CONSULTA</option>
+                                        <option value="ESTUDIO">ESTUDIO</option>
+                                        <option value="MOSTRAR RESULTADOS">MOSTRAR RESULTADOS</option>
+                                        <option value="OTROS">OTROS</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row g-2 mt-1">
+                                <div class="col-12 col-sm-6 col-md-3">
+                                    <label for="codPaciente" class="form-label mb-1">Cod. Paciente</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" placeholder="Código" id="codPaciente" required>
+                                        <button id="btnBuscarPaciente" class="btn btn-outline-secondary" type="button" tabindex="-1" onclick="$('#modal-pacientes').modal('show');cargarGrillaPacientes();" title="Buscar paciente">
+                                            <i class="bi bi-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-3">
+                                    <label for="paciente" class="form-label mb-1">Paciente</label>
+                                    <input type="text" class="form-control form-control-sm" placeholder="Paciente" id="paciente" tabindex="-1" readonly>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-3">
+                                    <label for="codMedico" class="form-label mb-1">Cod. Médico</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" placeholder="Código" id="codMedico" required>
+                                        <button id="btnBuscarMedico" class="btn btn-outline-secondary" type="button" tabindex="-1" onclick="$('#modal-medicos').modal('show');cargarGrillaMedicos();" title="Buscar médico">
+                                            <i class="bi bi-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-3">
+                                    <label for="medico" class="form-label mb-1">Médico</label>
+                                    <input type="text" class="form-control form-control-sm" placeholder="Médico" id="medico" tabindex="-1" readonly>
+                                </div>
+                            </div>
+                            <div class="row g-2 mt-1">
+                                <div class="col-12 col-md-3">
+                                    <label for="estado" class="form-label mb-1">Estado</label>
+                                    <select id="estado" class="form-select form-select-sm">
+                                        <option value="PENDIENTE">PENDIENTE</option>
+                                        <option value="ATENDIDO">ATENDIDO</option>
+                                        <option value="A CONFIRMAR">A CONFIRMAR</option>
+                                        <option value="CANCELADO">CANCELADO</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-9">
+                                    <label for="comentario" class="form-label mb-1">Comentario</label>
+                                    <input id="comentario" style="text-transform: uppercase;" class="form-control form-control-sm" placeholder="Comentario" maxlength="100">
+                                </div>
+                            </div>
+                            <!-- Botones principales abajo, compactos -->
+                            <div class="row mt-3">
+                                <div class="col-12 d-flex flex-column flex-sm-row justify-content-end gap-2">
+                                    <button id="cerrar" class="btn azul-1 texto-1 btn-sm" type="button">
+                                        <i class="bi bi-plus-circle-fill"></i> Cerrar
+                                    </button>
+                                    <button id="guardar" type="button" onclick="guardarRegistro(event)" class="btn azul-1 texto-1 btn-sm">
+                                        <i class="bi bi-floppy"></i> Guardar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3 fondo-azul-claro1 justify-content-center align-items-center">
+            <div class="col-12 col-sm-4 col-md-3 text-center mb-2 mb-sm-0 d-flex justify-content-center align-items-center">
+                <button type="button" class="btn btn-primary btn-sm" id="btnAgendamientosDia" onclick="agendasDelDia()" title="Mostrar agendamientos del día">
+                    <i class="bi bi-calendar-day"> </i> Agendamientos Del Día
+                </button>
+            </div>
+            <div class="col-12 col-sm-4 col-md-3 text-center mb-2 mb-sm-0 d-flex justify-content-center align-items-center">
+                <label for="fechaDesde" class="form-label mb-1 me-2 mb-0">Desde</label>
+                <input type="date" class="form-control form-control-sm text-center" id="fechaDesde" name="fechaDesde" style="max-width: 150px;">
+            </div>
+            <div class="col-12 col-sm-4 col-md-3 text-center d-flex justify-content-center align-items-center">
+                <label for="fechaHasta" class="form-label mb-1 me-2 mb-0">Hasta</label>
+                <input type="date" class="form-control form-control-sm text-center" id="fechaHasta" name="fechaHasta" style="max-width: 150px;">
+            </div>
+        </div>
+        <div class="fondo-azul-claro1 table-responsive">
+            <table id="tabla-agendamientos"
+                    class="table pretty thead th responsive table-striped table-hover table-bordered"
+                    cellspacing="0" width="100%">
+                <thead>
+                <tr class="text-center fondo-2">
+                    <th class=" text-white">Código</th>
+                    <th class=" text-white">Fecha</th>
+                    <th class=" text-white">Hora</th>
+                    <th class=" text-white">Paciente</th>
+                    <th class=" text-white">Medico</th>
+                    <th class=" text-white">Motivo</th>
+                    <th class=" text-white">Llegada</th>
+                    <th class=" text-white">Estado</th>
+                    <th class=" text-white">Comentario</th>
+                    <th class=" text-white">Modificar</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+
+    <div id="modal-pacientes" class="modal fade" data-bs-backdrop="static" tabindex="-1" aria-labelledby="modalCuotasLabel" aria-hidden="false">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content text-white panel-busqueda">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCuotasLabel">Buscar Pacientes</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body table-responsive">
+                    <table id="pacientes-grid"
+                        class="table pretty thead th responsive nowrap table-striped table-hover table-bordered"
+                        cellspacing="0" width="100%">
+                        <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Paciente</th>
+                            <th>CI</th>
+                            <th>RUC</th>
+                            <th>Razon Social</th>
+                            <th>Seleccionar</th>
+                        </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="modal-medicos" class="modal fade" data-bs-backdrop="static"  tabindex="-1" aria-labelledby="modalCuotasLabel" aria-hidden="false">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content text-white panel-busqueda">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCuotasLabel">Buscar Medicos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <table id="medicos-grid"
+                        class="table pretty thead th responsive nowrap table-striped table-hover table-bordered"
+                        cellspacing="0" width="100%">
+                        <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre y Apellido</th>
+                            <th>RUC</th>
+                            <th>Seleccionar</th>
+                        </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="seguridad" class="panel panel-primary panelFormularios" hidden>
+        <div class="panel-heading">
+            <h1 id="titulo1" class="panel-title text-center">Importante !!!</h1>
+        </div>
+        <div class="panel-body">
+            <div class="jumbotron">
+                <h1 class="text-center"><strong><em>Usted...</em></strong></h1>
+                <h3 class="text-center"><strong>No está autorizado!, para acceder al Sistema...</strong></h3>
+                <h3 class="text-center"><div id="segundos"></div></h3>
+            </div>
+        </div>
+    </div>
+<script language="JavaScript" type="text/javascript" src="../../bt/bootstrap.min.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/jquery-1.11.3.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../dt/datatables.min.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../sweetalert2/sweetalert2.all.min.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/toastr.js"></script>
+<script src="../../js/moment.min.js"></script>
+<script type="text/javascript" src="../../js/funcionesBD.js"></script>
+<script type="text/javascript" src="js/agendamientos_funciones.js"></script>
+</body>
+</html>

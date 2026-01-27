@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#BD362F">
+    <title>Habilitaciones de Caja</title>
+    <link rel="icon" type="image/png" href="../../img/habilitaciones_logo.png">
+    <link href="../../css/bootstrap.min.css" rel="stylesheet" >
+    <link href="../../bt_icons/bootstrap-icons.min.css" rel="stylesheet" >
+    <link href="../../css/datatables.min.css" rel="stylesheet">
+    <link href="../../sweetalert2/sweetalert2.min.css" rel="stylesheet">
+    <link href="../../css/toastr.css" rel="stylesheet">
+    <link href="../../css/estilos.css" rel="stylesheet">
+</head>
+<body>
+<div id="principal" class="panel panel-primary panelFormularios">
+    <div class="panel-heading">
+        <h1 id="titulo" class="panel-title text-center">Habilitación de Caja</h1>
+    </div>
+    <div class="panel-body">
+
+        <div id="list">
+            <table id="habilitaciones-grid"
+                   class="table pretty thead th responsive nowrap table-striped table-hover table-bordered"
+                   cellspacing="0" width="100%">
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Usuario</th>
+                    <th>Apertura</th>
+                    <th>Cierre</th>
+                    <th>Accion</th>
+                </tr>
+                </thead>
+            </table>
+            <div class="panel-footer clearfix">
+                <div class="pull-left">
+                    <button data-toggle="tooltip" title="Agregar Registro" class="btn btn-primary" onclick="nuevo()">Nuevo</button>
+                </div>
+                <div class="pull-right">
+                    <button title="Volver al Menú" class="btn btn-default" onclick="salir()">Salir</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+ <!-- MODAL PARA AGREGAR, MODIFICAR Y ELIMINAR -->
+<div id="modal-abm" class="modal fade" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabe" aria-hidden="false">
+    <div class="panel panel-primary panelFormularios">
+        <div class="panel-heading">
+            <h1 id="titulo-modal" class="panel-title text-center">Habilitacion de Caja</h1>
+        </div>
+        <div class="panel-body">
+            <form class="form-horizontal bg bg-secondary needs-validation" id="formHabilitaciones" onsubmit="guardarRegistro(event)">
+                <div class="form-group" hidden>
+                    <label for="codigo" class="fs-1 col-md-2 control-label">Código</label>
+                    <div class="col-md-10">
+                        <input type="text" id="codigo" class="form-control" placeholder="Código" maxlength="10" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="codUsuario" class="col-md-2 control-label">Código</label>
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <input type="text" id="codUsuario" class="form-control" placeholder="Código de Usuario" maxlength="10" required>
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-info" id="btnBuscarUsuario" title="Buscar Usuario">
+                                    <span class="glyphicon glyphicon-search"></span> Buscar
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                    <label for="usuario" class="col-md-1 control-label">Usuario</label>
+                    <div class="col-md-6">
+                        <input type="text" id="usuario" class="form-control" placeholder="Usuario" maxlength="100" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fechaApertura" class="fs-1 col-md-2 control-label">Fecha Apertura</label>
+                    <div class="col-md-4">
+                        <input type="datetime-local" id="fechaApertura" class="form-control" required>
+                    </div>
+                    <label for="fechaCierre" class="fs-1 col-md-2 control-label">Fecha Cierre</label>
+                    <div class="col-md-4">
+                        <input type="datetime-local" id="fechaCierre" class="form-control">
+                    </div>
+                </div>
+                <div class="panel-footer clearfix">
+                    <div class="btn-group btn-lg btn-group-justified">
+                        <div class="btn-group">
+                            <button type="submit" id="confirmar" data-toggle="tooltip" title="Guarda los cambios" class="btn btn-lg btn-primary">Confirmar</button>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button"  onclick="cerrarModal()" class="btn btn-lg btn-default">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>        
+        </div>
+    </div>
+</div>
+<!-- Modal para seleccionar usuario -->
+<div class="modal fade" id="modal-usuarios" tabindex="-1" role="dialog" aria-labelledby="modalUsuariosLabel" aria-hidden="true">
+    <div class="panel panel-primary" style="margin-bottom: 0;">
+        <div class="panel-heading">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar" style="color: #fff; opacity: 1;">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <h4 class="panel-title" id="modalUsuariosLabel" style="color: #fff;">Seleccionar Usuario</h4>
+        </div>
+        <div class="panel-body">
+            <table id="tabla-usuarios" class="table table-striped responsive table-bordered" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Nombre</th>
+                        <th>CI</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Las filas se cargarán dinámicamente con DataTables -->
+                </tbody>
+            </table>
+        </div>
+        <div class="panel-footer text-right">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL PARA CONFIRMAR ELIMINACION -->
+<div class="modal fade" id="eliminarmodal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Mensaje del Sistema</h4>
+            </div>
+            <div class="modal-body">
+                <p>Está seguro de eliminar este Registro?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cmdeliminar" onclick="eliminarRegistro()" data-dismiss="modal" class="btn btn-primary">Eliminar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="seguridad" class="panel panel-primary panelFormularios" hidden>
+    <div class="panel-heading">
+        <h1 id="titulo1" class="panel-title text-center">Importante !!!</h1>
+    </div>
+    <div class="panel-body">
+        <div class="jumbotron">
+            <h1 class="text-center"><strong><em>Usted...</em></strong></h1>
+            <h3 class="text-center"><strong>No está autorizado!, para acceder al Sistema...</strong></h3>
+            <h3 class="text-center"><div id="segundos"></div></h3>
+        </div>
+    </div>
+</div>
+<script language="JavaScript" type="text/javascript" src="../../js/jquery-1.11.3.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/bootstrap.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../sweetalert2/sweetalert2.all.min.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/datatables.min.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/toastr.js"></script>
+<script src="../../js/moment.min.js"></script>
+<script type="text/javascript" src="../../js/funcionesBD.js"></script>
+<script type="text/javascript" src="js/habilitaciones_caja_funciones.js"></script>
+</body>
+</html>

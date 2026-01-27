@@ -1,0 +1,133 @@
+:root {
+    --primary-100:#2563eb;
+    --primary-200:#598EF3;
+    --primary-300:#D3E6FE;
+    --accent-100:#d946ef;
+    --accent-200:#fae8ff;
+    --text-100:#cbd5e1;
+    --text-200:#94a3b8;
+    --bg-100:#1e293b;
+    --bg-200:#334155;
+    --bg-300:#475569;
+}
+.fondo-1{
+    background-color: var(--bg-100);
+}
+.fondo-2{
+    background-color: var(--bg-200);
+}
+.fondo-3{
+    background-color: var(--bg-300);
+}
+.azul-1{
+    background-color: var(--primary-100);
+}
+.azul-2{
+    background-color: var(--primary-200);
+}
+.azul-3{
+    background-color: var(--primary-300);
+}
+.rojo-1{
+    background-color: var(--accent-100);
+}   
+.rojo-2{
+    background-color: var(--accent-200);
+}
+.texto-1{
+    color: var(--text-100);
+}   
+.texto-2{
+    color: var(--text-200);
+}   
+.texto-3{
+    color: var(--text-300);
+}   
+
+@font-face {
+    font-family: 'Roboto-Bold';
+    src: url('../fonts/Roboto-Bold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url('../fonts/Roboto-Regular.ttf')format('truetype');
+}
+/* Header cells */
+table.pretty thead th {
+    background-color: rgba(0,0,0,0.2);
+}
+h1.panel-title {
+    font-family:'Roboto-Bold',Sans-Serif;
+    font-size: xx-large;
+}
+body{
+    background: url("../img/sam1120x1120.jpg") no-repeat fixed center;
+    background-size: cover;
+    font-family:'Roboto',Sans-Serif;
+}
+
+
+#logo{
+    width: 100%;
+}
+
+.contenedor-img-1{
+    display: flex;
+    justify-content: center;
+    background-color: rgb(99, 131, 160);
+}
+.contenedor-img-2{
+    height: 20rem;
+    width: 20rem;
+}
+
+.toast {
+    opacity: 1 !important;
+}
+.mayusculas2{
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.panelFormularios{
+    /* 
+        Estas reglas CSS posicionan el elemento con la clase .panelFormularios de forma absoluta en la página 
+        y lo centran verticalmente respecto al viewport. 
+        - position: absolute; -> El elemento se posiciona de forma absoluta respecto a su contenedor más cercano con posición relativa o al body.
+        - transform: translate(0, -50%) !important; -> Mueve el elemento hacia arriba el 50% de su propia altura, logrando el centrado vertical.
+        - -ms-transform y -webkit-transform: Son prefijos para compatibilidad con navegadores antiguos (Internet Explorer y navegadores basados en Webkit).
+    */
+    position: absolute;
+    margin:auto 5%;
+    width:90%;
+}
+#panelAcceso{
+    max-width: 400px;
+    margin: auto;
+    margin-top: 3%;
+}
+.form-control:focus {
+    border-color: #FF0000!important;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(255, 0, 0, 0.6)!important;
+}
+
+.texto-grande{
+    font-weight: bold; 
+    text-transform: uppercase;
+}
+
+.modal-content {
+    /* width: 400px;  */
+    margin: auto;
+}
+.modal-header {
+    background-color: #5bc0de; /* Color info */
+    color: white;
+}
+.input-group-addon {
+    background-color: #f7f7f7;
+}
+
+.dt-input{
+    background-color: white !important;
+    color: #000 !important; /* El texto será negro */
+}

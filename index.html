@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#BD362F">
+    <link rel="icon" type="image/png" href="img/logo1.png"/>
+    <link rel="shortcut icon" type="image/png" href="img/logo1.png"/>    
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="sweetalert2/sweetalert2.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="bt_icons/bootstrap-icons.min.css">
+    <link href="css/toastr.css" rel="stylesheet">
+    <!--link href="css/toastr.min.css" rel="stylesheet"-->
+</head>
+<body>
+    <img class="wave" src="img/wave.png" alt="">
+    <div class="contenedor">
+        <div class="img">
+            <img src="img/doc.svg" alt="">
+        </div>
+        <div class="contenido-login">
+            <form id="formAcceso" onsubmit="validarAcceso(event);">
+                <img src="img/logo1.png" alt="">
+                <h2>Sam</h2>
+                <div class="input-div ci">
+                    <div class="i">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div class="div">
+                        <h5>Usuario</h5>
+                        <input type="text" id="loginname" name="loginname" class="input" autocomplete="off">
+                    </div>
+                </div>
+                <div class="input-div pass">
+                    <div class="i">
+                        <i class="bi bi-lock-fill"></i>
+                    </div>
+                    <div class="div">
+                        <h5>Contraseña</h5>
+                        <input type="password" id="password" name="password" class="input" autocomplete="off" autocomplete="new-password">
+                    </div>
+                </div>
+                <input type="submit" class="btn" value="Iniciar sesión">
+            </form>
+        </div>
+    </div>
+    
+</body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="sweetalert2/sweetalert2.all.min.js"></script>
+<script src="js/toastr.js"></script>
+<script src="js/login.js"></script>
+</html>

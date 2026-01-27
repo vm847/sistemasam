@@ -1,0 +1,131 @@
+:root {
+    --primary-100:#2563eb;
+    --primary-200:#598EF3;
+    --primary-300:#D3E6FE;
+    --accent-100:#d946ef;
+    --accent-200:#fae8ff;
+    --text-100:#cbd5e1;
+    --text-200:#94a3b8;
+    --bg-100:#1e293b;
+    --bg-200:#334155;
+    --bg-300:#475569;
+}
+.fondo-1{
+    background-color: var(--bg-100) !important;
+}
+.fondo-2{
+    background-color: var(--bg-200) !important;
+}
+.fondo-3{
+    background-color: var(--bg-300) !important;
+}
+.azul-1{
+    background-color: var(--primary-100) !important;
+}
+.azul-2{
+    background-color: var(--primary-200) !important;
+}
+.azul-3{
+    background-color: var(--primary-300) !important;
+}
+.rojo-1{
+    background-color: var(--accent-100) !important;
+}   
+.rojo-2{
+    background-color: var(--accent-200) !important;
+}
+.texto-1{
+    color: var(--text-100) !important;
+}   
+.texto-2{
+    color: var(--text-200) !important;
+}   
+.texto-3{
+    color: var(--text-300) !important;
+}   
+
+.pendiente{
+    background-color:darkorange !important;
+}
+.atendido{
+    background-color:rgb(115, 215, 76) !important;
+}
+.aConfirmar{
+    background-color:rgb(93, 211, 235) !important;
+}
+.cancelado{
+    background-color:rgb(144, 150, 151) !important;
+}
+.success{
+    background-color: #198754 !important; /* Color de éxito de Bootstrap */
+}
+.danger {
+    background-color: #dc3545 !important; /* Color de peligro de Bootstrap */
+}
+.warning {
+    background-color: #ffc107 !important; /* Color de advertencia de Bootstrap */
+}
+.info {
+    background-color: #0dcaf0 !important; /* Color de información de Bootstrap */
+}
+.primary {
+    background-color: #0d6efd !important; /* Color primario de Bootstrap */
+}
+.secondary {
+    background-color: #6c757d !important; /* Color secundario de Bootstrap */
+}
+.light {
+    background-color: #f8f9fa !important; /* Color claro de Bootstrap */
+}
+.dark {
+    background-color: #212529 !important; /* Color oscuro de Bootstrap */
+}
+.fondo-azul-claro1{
+    background-color: #aecbf9;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #000;
+}
+.fondo-azul-claro2{
+    background-color: #5d98f6;
+    border: 1px solid #000;
+    padding: 20px;
+    border-radius: 10px;
+}
+.panel-busqueda {
+    background-color: #196fa1 !important;
+    color: #e9ecef !important;
+    border-radius: 12px;
+    border: 2px solid #000000;
+}
+
+.panel-busqueda .modal-header {
+    border-bottom: 2px solid #000000;
+}
+
+.panel-busqueda .modal-title {
+    color: #e9ecef !important;
+    font-weight: bold;
+}
+
+.panel-busqueda .btn-close {
+    filter: invert(1) grayscale(1);
+}
+
+.panel-busqueda table {
+    background-color: #f8f9fa !important;
+    color: #23272b !important;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.panel-busqueda th {
+    background-color: #196fa1 !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.panel-busqueda td {
+    color: #23272b !important;
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#BD362F">
+    <title>Medicos</title>
+    <link rel="icon" type="image/png" href="../../img/medico_logo.png">
+    <link href="../../css/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="../../bt_icons/bootstrap-icons.min.css" rel="stylesheet" media="screen">
+    <link href="../../css/datatables.min.css" rel="stylesheet">
+    <link href="../../sweetalert2/sweetalert2.min.css" rel="stylesheet">
+    <link href="../../css/toastr.css" rel="stylesheet">
+    <link href="../../css/estilos.css" rel="stylesheet">
+</head>
+<body>
+<div id="principal" class="panel panel-primary panelFormularios">
+    <div class="panel-heading">
+        <h1 id="titulo" class="panel-title text-center">Lista de Medicos</h1>
+    </div>
+    <div class="panel-body">
+
+        <div id="list">
+            <table id="tabla"
+                   class="table pretty thead th responsive nowrap table-striped table-hover table-bordered"
+                   cellspacing="0" width="100%">
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>CI</th>
+                    <th>FechaN</th>
+                    <th>Sexo</th>
+                    <th>Registro</th>
+                    <th>Direccion</th>
+                    <th>Celular</th>
+                    <th>Comentario</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+            </table>
+            <div class="panel-footer clearfix">
+                <div class="pull-left">
+                    <button data-toggle="tooltip" title="Agregar Registro" class="btn btn-primary" onclick="nuevo()">Nuevo</button>
+                </div>
+                <div class="pull-right">
+                    <button title="Volver al Menú" class="btn btn-default" onclick="salir()">Salir</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+ <!-- MODAL PARA AGREGAR, MODIFICAR Y ELIMINAR -->
+<div id="modal-abm" class="modal fade" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabe" aria-hidden="false">
+    <div class="panel panel-primary panelFormularios">
+        <div class="panel-heading">
+            <h1 id="titulo-modal" class="panel-title text-center">Medicos</h1>
+        </div>
+        <div class="panel-body">
+            <form class="form-horizontal bg bg-secondary needs-validation" id="formMedicos" onsubmit="guardarRegistro(event)">
+
+                <div class="form-group">
+                    <label for="nombre" class="col-md-1 control-label">Nombre</label>
+                    <div class="col-md-5">
+                        <input type="text" id="codigo" hidden>
+                        <input type="text" style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control" id="nombre" placeholder="Nombre" maxlength="100" required>
+                    </div>
+
+                    <label for="apellido" class="col-md-1 control-label">Apellido</label>
+                    <div class="col-md-5">
+                        <input type="text" style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control" id="apellido" placeholder="Apellido" maxlength="100" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ci" class="col-md-1 control-label">CI/RUC</label>
+                    <div class="col-md-3">
+                        <input type="text" style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control" id="ci" placeholder="Numero de CI o  RUC" maxlength="10" minlength="6" onkeypress="return soloRuc(event)" autocomplete="off" required>
+                    </div>
+
+                    <label for="fechaN" class="col-md-1 control-label">Nacimientos</label>
+                    <div class="col-md-3">
+                        <input type="date" style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control text-center" id="fechaN" placeholder="Fecha de Nacimiento" required>
+                    </div>
+
+                    <label for="sexo" class="col-md-1 control-label">Sexo</label>
+                    <div class="col-md-3" >
+                        <select id="sexo" style="font-weight: bold; text-transform: uppercase;" class="form-control text-center">
+                            <option value="MASCULINO">MASCULINO</option>
+                            <option value="FEMENINO">FEMENINO</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">                    
+                    <label for="registro" class="col-md-1 control-label">Registro</label>
+                    <div class="col-md-3">
+                        <input type="text"  style="font-weight: bold; text-transform: uppercase;" 
+                            class="form-control" id="registro" placeholder="Registro" onkeypress="return soloNumerosConLongitud(event, 7)">
+                    </div>
+
+                    <label for="direccin" class="col-md-1 control-label">Direccion</label>
+                    <div class="col-md-3">
+                        <input type="text"  style="font-weight: bold; text-transform: uppercase;" 
+                            class="form-control" id="direccion" placeholder="Direccion" maxlength="100">
+                    </div>
+
+                    <label for="telefono" class="col-md-1 control-label validate[maxSize[20]]">Telefono</label>
+                    <div class="col-md-3">
+                        <input type="text"  style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control" id="telefono" placeholder="Telefono" maxlength="20">
+                    </div>
+                </div>    
+                <div class="form-group">
+                    <label for="comentario" class="col-md-1 control-label">Comentario</label>
+                    <div class="col-md-11">
+                        <input type="text" style="font-weight: bold; text-transform: uppercase;"
+                            class="form-control" id="comentario" placeholder="Comentario">
+                    </div>
+                </div>                
+
+                <div class="panel-footer clearfix">
+                    <div class="btn-group btn-lg btn-group-justified">
+                        <div class="btn-group">
+                            <button type="submit" id="confirmar" data-toggle="tooltip" class="btn btn-lg btn-primary">Confirmar</button>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button"  onclick="cerrarModal()" class="btn btn-lg btn-default">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>        
+        </div>
+    </div>
+</div>
+
+<!-- Modal para agregar especialidades al médico -->
+<div class="modal fade" id="modalEspecialidades" tabindex="-1" role="dialog" aria-labelledby="modalEspecialidadesLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar" style="color: #fff; opacity: 1;"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="modalEspecialidadesLabel" style="color: #fff;">Agregar Especialidad al Médico</h4>
+            </div>
+            <div class="modal-body">
+                <form id="formEspecialidades">
+                    <input type="hidden" id="codMedico" name="codMedico">
+                    <input type="hidden" id="cod_medico_especialidad" name="cod_medico_especialidad">
+                    <div class="form-group">
+                        <div class="row">
+                            <label for="especialidad" class="col-md-2 control-label">Especialidad</label>
+                            <div class="col-md-4">
+                                <select id="especialidad" name="especialidad" class="form-control" required>
+                                </select>
+                            </div>
+                            <label for="honorario" class="col-md-2 control-label">Honorario</label>
+                            <div class="col-md-4">
+                                <input type="text" id="honorario" oninput="formatearMilesOnInput(this)" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:10px;">
+                            <label for="precio" class="col-md-2 control-label">Precio</label>
+                            <div class="col-md-4">
+                                <input type="text" id="precio" oninput="formatearMilesOnInput(this)" class="form-control">
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <button type="button" id="btnAgregarEspecialidad" class="btn btn-success form-control" title="Agregar Especialidad">
+                                    <i class="bi bi-plus-circle"></i> Agregar<span class="hidden-xs"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <label for="">Especialidades Asignadas</label>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped mb-0" id="tablaEspecialidadesAsignadas" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th hidden>codigo</th>
+                                <th>Especialidad</th>
+                                <th>Honorario</th>
+                                <th>Precio</th>
+                                <th>Quitar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Las especialidades asignadas se cargarán aquí dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer flex-wrap">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- MODAL PARA CONFIRMAR ELIMINACION -->
+<div class="modal fade" id="eliminarmodal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Mensaje del Sistema</h4>
+            </div>
+            <div class="modal-body">
+                <p>Está seguro de eliminar este Registro?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cmdeliminar" onclick="eliminarRegistro()" data-dismiss="modal" class="btn btn-primary">Eliminar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="seguridad" class="panel panel-primary panelFormularios" hidden>
+    <div class="panel-heading">
+        <h1 id="titulo1" class="panel-title text-center">Importante !!!</h1>
+    </div>
+    <div class="panel-body">
+        <div class="jumbotron">
+            <h1 class="text-center"><strong><em>Usted...</em></strong></h1>
+            <h3 class="text-center"><strong>No está autorizado!, para acceder al Sistema...</strong></h3>
+            <h3 class="text-center"><div id="segundos"></div></h3>
+        </div>
+    </div>
+</div>
+<script language="JavaScript" type="text/javascript" src="../../js/jquery-1.11.3.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/bootstrap.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../sweetalert2/sweetalert2.all.min.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/datatables.min.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../js/toastr.js"></script>
+<script src="../../js/moment.min.js"></script>
+<script type="text/javascript" src="../../js/funcionesBD.js"></script>
+<script type="text/javascript" src="js/medicos_funciones.js"></script>
+</body>
+</html>

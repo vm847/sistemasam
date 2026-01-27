@@ -1,0 +1,58 @@
+.formulario{
+    background-color: #aecbf9;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #000;
+}
+.navegador{
+    background-color: #aecbf9;
+    border: 1px solid #000;
+}
+
+body{
+    background: url("../../../img/sam1120x1120.jpg") no-repeat fixed center;
+    background-size: cover;
+    font-family:'Roboto',Sans-Serif;
+}
+
+
+.panel-busqueda {
+    background-color: #196fa1 !important;
+    color: #e9ecef !important;
+    border-radius: 12px;
+    border: 2px solid #000000;
+}
+
+.panel-busqueda .modal-header {
+    border-bottom: 2px solid #000000;
+}
+
+.panel-busqueda .modal-title {
+    color: #e9ecef !important;
+    font-weight: bold;
+}
+
+.panel-busqueda .btn-close {
+    filter: invert(1) grayscale(1);
+}
+
+.panel-busqueda table {
+    background-color: #f8f9fa !important;
+    color: #23272b !important;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.panel-busqueda th {
+    background-color: #196fa1 !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.panel-busqueda td {
+    color: #23272b !important;
+}
+.dt-input{
+    background-color: white !important;
+}
